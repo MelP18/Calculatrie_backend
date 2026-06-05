@@ -36,7 +36,35 @@ app.use(cookieParser());
 
 // Documentation API
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
-
+// Route racine avec lien vers la doc
+app.get('/', (req, res) => {
+  const baseUrl = `${req.protocol}://${req.get('host')}`;
+  res.send(`
+    <!DOCTYPE html>
+    <html lang="fr">
+    <head>
+      <meta charset="UTF-8" />
+      <title>Calculatrice API</title>
+      <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column;
+               align-items: center; justify-content: center; height: 100vh;
+               margin: 0; background: #d9d3d3; }
+        h1   { color: #333; }
+        p    { color: #666; }
+        a    { display: inline-block; margin-top: 20px; padding: 12px 28px;
+               background: #5750d4; color: white; border-radius: 8px;
+               text-decoration: none; font-size: 16px; }
+        a:hover { background: #544bbf; }
+      </style>
+    </head>
+    <body>
+      <h1>Calculatrice API</h1>
+      <p>Version 1.0.0 — Status : running</p>
+      <a href="${baseUrl}/api-docs">Voir la documentation</a>
+    </body>
+    </html>
+  `);
+});
 
 /* ========================
    Connexion MongoDB
