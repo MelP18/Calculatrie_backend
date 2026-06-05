@@ -1,5 +1,6 @@
 const multer = require('multer');
 const path = require('path');
+const { upload } = require('./config/cloudinary');
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
