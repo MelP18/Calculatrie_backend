@@ -46,16 +46,17 @@ const generateRandomCode = (length) => {
 
 module.exports = async function handler(req, res) {
     const reqFile = req.file;
-    try {
-        if (!reqFile) return res.status(400).send('Aucun fichier trouvé !');
+    if (!reqFile) return res.status(400).send('Aucun fichier trouvé !');
 
+    try {
         const fileName = reqFile.filename;
         const generateCode = generateRandomCode(10);
         const code = await bcrypt.hash(generateCode, 10);
         const hashPassword = await bcrypt.hash(req.body.password, 10);
+        
 
         const newUser = await new userModel({
-            avatar: fileName,
+            avatar: reqFile.path,
             username: req.body.username,
             email: req.body.email,
             password: hashPassword,
