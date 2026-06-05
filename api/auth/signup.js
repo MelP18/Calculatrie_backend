@@ -49,12 +49,10 @@ module.exports = async function handler(req, res) {
     if (!reqFile) return res.status(400).send('Aucun fichier trouvé !');
 
     try {
-        const fileName = reqFile.filename;
         const generateCode = generateRandomCode(10);
         const code = await bcrypt.hash(generateCode, 10);
         const hashPassword = await bcrypt.hash(req.body.password, 10);
         
-
         const newUser = await new userModel({
             avatar: reqFile.path,
             username: req.body.username,
