@@ -10,7 +10,7 @@ module.exports = async function handler(req, res) {
     const user = await authMiddleware(req);
     if (!user) return res.status(401).json({ message: 'Non autorisé' });
 
-    const calculations = await CalculationModel.find();
+    const calculations = await CalculationModel.find({ id_calculation: user._id });
 
     if (!calculations || calculations.length === 0) {
       return res.status(404).json({ message: "Aucune donnée trouvée" });

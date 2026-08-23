@@ -3,7 +3,7 @@ const mongoose = require('mongoose')
 const userData = new mongoose.Schema({
     avatar:{
         type:String,
-        required:true
+        default:'default-avatar.png'
     },
     username:{
         type:String,

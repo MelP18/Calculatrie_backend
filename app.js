@@ -1,47 +1,4 @@
-// var express = require('express');
-// const cors = require('cors');
-// var path = require('path');
-// var cookieParser = require('cookie-parser');
-// var logger = require('morgan');
-
-// var indexRouter = require('./routes/index');
-// var userRouter = require('./routes/user');
-// var homeRouter = require('./routes/home');
-
-// require('./config/database');
-
-// var app = express();
-
-// /* =======================
-//    CORS (AVANT TOUT)
-// ======================= */
-// const corsOptions = {
-//   origin: 'https://calculatricemelp.netlify.app',
-//   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-//   allowedHeaders: ['Content-Type', 'Authorization'],
-//   credentials: false,
-// };
-
-// app.use(cors(corsOptions));
-// app.options('*', cors(corsOptions)); // indispensable sur Vercel
-
-// /* =======================
-//    Middlewares
-// ======================= */
-// app.use(logger('dev'));
-// app.use(express.json());
-// app.use(express.urlencoded({ extended: true }));
-// app.use(cookieParser());
-// app.use(express.static(path.join(__dirname, 'public')));
-
-// /* =======================
-//    Routes
-// ======================= */
-// app.use('/', indexRouter);
-// app.use('/auth', userRouter);
-// app.use('/home', homeRouter);
-
-// module.exports = app;
+require('dotenv').config();
 
 const express = require('express');
 const cors = require('cors');
@@ -68,13 +25,14 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
+// log toutes les requêtes
+app.use((req, res, next) => {
+  console.log(`⚡ ${req.method} ${req.url}`);
+  next();
+});
+
 /* Routes */
-// app.use('/', indexRouter);
-// app.use('/auth', userRouter);
-// app.use('/home', homeRouter);
-// require('./api/home/getProfile')(app);
-// require('./api/home/addCalculation')(app);
-// require('./api/home/getHistory')(app);
+app.use('/api', require('./routes'));
 
 /* Route test MongoDB */
 app.get('/test-db', async (req, res) => {
@@ -90,11 +48,14 @@ app.get('/test-db', async (req, res) => {
 });
 
 
-// log toutes les requêtes
-app.use((req, res, next) => {
-  console.log(`⚡ ${req.method} ${req.url}`);
-  next();
-});
+if (require.main === module) {
+  const PORT = process.env.PORT || 3000;
+  app.listen(PORT, () => {
+    console.log(`🚀 Serveur démarré sur http://localhost:${PORT}`);
+    console.log(`📚 Documentation Swagger : http://localhost:${PORT}/api/docs`);
+    console.log(`🧪 Test MongoDB : http://localhost:${PORT}/test-db`);
+  });
+}
 
 // gestion globale des erreurs
 app.use((err, req, res, next) => {

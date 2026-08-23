@@ -16,6 +16,7 @@ module.exports = async function handler(req, res) {
     }
 
     const newCalculation = await new CalculationModel({
+      id_calculation: user._id,
       calculation,
       date,
       hours

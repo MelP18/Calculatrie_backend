@@ -1,5 +1,5 @@
 const mailer = require('./mailer')
-const mailer_host = process.env.host;
+const mailer_host = process.env.SMTP_USER;
 
 const mail = {
     to: function(email) {

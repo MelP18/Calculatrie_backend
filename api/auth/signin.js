@@ -21,7 +21,12 @@ module.exports = async function handler(req, res) {
             return res.status(400).send('Mot de passe incorrect');
         }
 
-        const accessToken = generateAccessToken(userData.toObject());
+        const accessToken = generateAccessToken({
+            _id: userData._id,
+            username: userData.username,
+            email: userData.email,
+            avatar: userData.avatar
+        });
         res.status(200).send(accessToken);
 
     } catch (error) {

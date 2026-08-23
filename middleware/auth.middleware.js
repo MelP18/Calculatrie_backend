@@ -1,20 +1,17 @@
 const jwt = require('jsonwebtoken')
 require('dotenv').config()
 
-const authenticateToken = (req, res, next) => {
+const getAuthenticatedUser = (req) => {
     const authHeader = req.headers['authorization']
     const token = authHeader && authHeader.split(' ')[1]
     if (!token) {
-        return res.status(401).json({ message: 'Accès refusé !' });
+        return null
     }
-    jwt.verify(token, process.env.ACCESS_TOKEN_SECRET, { noTimestamp: true },(err, user) => {
-        if (err) {
-            return res.status(403).json({ message: 'Jetons d\'accès invalide.' });
-        }
-        req.user = user;
-        next();   
-    });
+    try {
+        return jwt.verify(token, process.env.ACCESS_TOKEN_SECRET, { noTimestamp: true })
+    } catch (err) {
+        return null
+    }
 }
 
-
-module.exports = authenticateToken
+module.exports = getAuthenticatedUser
